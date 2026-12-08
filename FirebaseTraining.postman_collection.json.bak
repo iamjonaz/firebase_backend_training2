@@ -1,0 +1,762 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/60242511-4224f6ef-f829-43e9-9051-e85533346066?source=collection_link",
+    "_exporter_id": "60242511",
+    "_postman_id": "4224f6ef-f829-43e9-9051-e85533346066",
+    "name": "FirebaseTraining",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n    \"email\": \"iamjonaz@fire.com\",\r\n    \"password\": \"iamjonaz@123\",\r\n    \"returnSecureToken\": true\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "identitytoolkit",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "accounts:signInWithPassword"
+              ],
+              "protocol": "https",
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{vault:google_api_key_0lk7}}"
+                }
+              ],
+              "raw": "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={{vault:google_api_key_0lk7}}"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"kind\": \"identitytoolkit#SignupNewUserResponse\",\n  \"idToken\": \"{{json_web_token_110e}}\",\n  \"email\": \"doasmatri@hihu.com\",\n  \"refreshToken\": \"AMf-vBz_k2VXXd9NCsch1YcBq2sV3J2VibKAwztrgpIRx0RocnXq_OEh-OseAegfriwB56rV0axO2erZDXu5c0mDyDRYrim6jZwPKDv-wg7wvwD9fiRj9mLkmALCr7ElN3rspo64jsG0O8DBEtW1iA2up0_WAU-ogmWJreH_IAWQ67KWPHLUvMl44E9ANpP3XqlprKhj4inHENyYB-a-96Z9SY5pQtsfiQ\",\n  \"expiresIn\": \"3600\",\n  \"localId\": \"ET0W13k3CLQvWwxnHyKLKErvexi2\"\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Tue, 17 Nov 2026 02:10:40 GMT"
+                },
+                {
+                  "key": "Expires",
+                  "value": "Mon, 01 Jan 1990 00:00:00 GMT"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=UTF-8"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "X-Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Referer"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "Server",
+                  "value": "ESF"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Alt-Svc",
+                  "value": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                }
+              ],
+              "name": "Register",
+              "originalRequest": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n    \"email\": \"doasmatri@hihu.com\",\r\n    \"password\": \"dias@123\",\r\n    \"returnSecureToken\": true\r\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "raw": ""
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Register"
+    },
+    {
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n    \"email\": \"iamjonaz@fire.com\",\r\n    \"password\": \"iamjonaz@123\",\r\n    \"returnSecureToken\": true\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "identitytoolkit",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "accounts:signInWithPassword"
+              ],
+              "protocol": "https",
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{vault:google_api_key_0lk7}}"
+                }
+              ],
+              "raw": "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={{vault:google_api_key_0lk7}}"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"kind\": \"identitytoolkit#VerifyPasswordResponse\",\n  \"localId\": \"IpGAfJ0y8de9dF04yrGrhL5Njxs2\",\n  \"email\": \"iamjonaz@fire.com\",\n  \"displayName\": \"\",\n  \"idToken\": \"{{vault:json_web_token_0ext}}\",\n  \"registered\": true,\n  \"refreshToken\": \"AMf-vBxXo8HE22O_4U1qyyTVREo6xtUmW83sAUA_urWItoR2-uKvIkOeZ9a1kUvW3yYNGv3TfMfHm1G4Pk2z6HFpi6M9Snws-Uy28vyXOrfGw0pe-9nPd6ojOkzJUTWqx0o6zdUVAUb7ZqXdB4Mzt9bpq3C_xUu5k4ZdvOqri502yOMJKxPYzXJdsruHAaVr-RHxTYa_IkdFow66r4CaFKRdEg2Xq92dqw\",\n  \"expiresIn\": \"3600\"\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Expires",
+                  "value": "Mon, 01 Jan 1990 00:00:00 GMT"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 17 Nov 2026 02:16:15 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=UTF-8"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "X-Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Referer"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "Server",
+                  "value": "ESF"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Alt-Svc",
+                  "value": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                }
+              ],
+              "name": "Login",
+              "originalRequest": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n    \"email\": \"iamjonaz@fire.com\",\r\n    \"password\": \"iamjonaz@123\",\r\n    \"returnSecureToken\": true\r\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "identitytoolkit",
+                    "googleapis",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts:signInWithPassword"
+                  ],
+                  "protocol": "https",
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{vault:google_api_key_0lk7}}"
+                    }
+                  ],
+                  "raw": "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={{vault:google_api_key_0lk7}}"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Login"
+    },
+    {
+      "item": [
+        {
+          "name": "Get Info",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n    \"idToken\": \"{{vault:json_web_token_0ext}}\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "identitytoolkit",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "accounts:lookup"
+              ],
+              "protocol": "https",
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{vault:google_api_key_0lk7}}"
+                }
+              ],
+              "raw": "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key={{vault:google_api_key_0lk7}}"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"kind\": \"identitytoolkit#GetAccountInfoResponse\",\n  \"users\": [\n    {\n      \"localId\": \"IpGAfJ0y8de9dF04yrGrhL5Njxs2\",\n      \"email\": \"iamjonaz@fire.com\",\n      \"passwordHash\": \"UkVEQUNURUQ=\",\n      \"emailVerified\": false,\n      \"passwordUpdatedAt\": 1794880881615,\n      \"providerUserInfo\": [\n        {\n          \"providerId\": \"password\",\n          \"federatedId\": \"iamjonaz@fire.com\",\n          \"email\": \"iamjonaz@fire.com\",\n          \"rawId\": \"iamjonaz@fire.com\"\n        }\n      ],\n      \"validSince\": \"1794880881\",\n      \"lastLoginAt\": \"1794881775340\",\n      \"createdAt\": \"1794880881615\",\n      \"lastRefreshAt\": \"2026-11-17T02:16:15.340Z\"\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 17 Nov 2026 02:23:33 GMT"
+                },
+                {
+                  "key": "Expires",
+                  "value": "Mon, 01 Jan 1990 00:00:00 GMT"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=UTF-8"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "X-Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Referer"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "Server",
+                  "value": "ESF"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Alt-Svc",
+                  "value": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                }
+              ],
+              "name": "Get Info",
+              "originalRequest": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n    \"idToken\": \"{{vault:json_web_token_0ext}}\"\r\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "identitytoolkit",
+                    "googleapis",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts:lookup"
+                  ],
+                  "protocol": "https",
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{vault:google_api_key_0lk7}}"
+                    }
+                  ],
+                  "raw": "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key={{vault:google_api_key_0lk7}}"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Get Info for Login"
+    },
+    {
+      "item": [
+        {
+          "name": "Update",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n    \"idToken\": \"{{json_web_token_0ext}}\",\r\n    \"displayName\": \"GGJONAZ\",\r\n    \"photoUrl\": \"https://static.wikia.nocookie.net/jjba/images/3/3d/King_Crimson_crop.png/revision/latest?cb=20200107155942\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "identitytoolkit",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "accounts:update"
+              ],
+              "protocol": "https",
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{google_api_key_0lk7}}"
+                }
+              ],
+              "raw": "https://identitytoolkit.googleapis.com/v1/accounts:update?key={{google_api_key_0lk7}}"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"kind\": \"identitytoolkit#SetAccountInfoResponse\",\n  \"localId\": \"IpGAfJ0y8de9dF04yrGrhL5Njxs2\",\n  \"email\": \"iamjonaz@fire.com\",\n  \"displayName\": \"GGJONAZ\",\n  \"providerUserInfo\": [\n    {\n      \"providerId\": \"password\",\n      \"displayName\": \"GGJONAZ\",\n      \"photoUrl\": \"https://static.wikia.nocookie.net/jjba/images/3/3d/King_Crimson_crop.png/revision/latest?cb=20200107155942\",\n      \"federatedId\": \"iamjonaz@fire.com\",\n      \"email\": \"iamjonaz@fire.com\",\n      \"rawId\": \"iamjonaz@fire.com\"\n    }\n  ],\n  \"photoUrl\": \"https://static.wikia.nocookie.net/jjba/images/3/3d/King_Crimson_crop.png/revision/latest?cb=20200107155942\",\n  \"passwordHash\": \"UkVEQUNURUQ=\",\n  \"emailVerified\": false\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Expires",
+                  "value": "Mon, 01 Jan 1990 00:00:00 GMT"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 17 Nov 2026 02:37:48 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=UTF-8"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "X-Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Referer"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "Server",
+                  "value": "ESF"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Alt-Svc",
+                  "value": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                }
+              ],
+              "name": "Update",
+              "originalRequest": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n    \"idToken\": \"{{json_web_token_0ext}}\",\r\n    \"displayName\": \"GGJONAZ\",\r\n    \"photoUrl\": \"https://static.wikia.nocookie.net/jjba/images/3/3d/King_Crimson_crop.png/revision/latest?cb=20200107155942\"\r\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "identitytoolkit",
+                    "googleapis",
+                    "com"
+                  ],
+                  "path": [
+                    "v1",
+                    "accounts:update"
+                  ],
+                  "protocol": "https",
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "{{google_api_key_0lk7}}"
+                    }
+                  ],
+                  "raw": "https://identitytoolkit.googleapis.com/v1/accounts:update?key={{google_api_key_0lk7}}"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Update"
+    },
+    {
+      "name": "GET Request Data",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ],
+          "protocol": "https",
+          "raw": "https://jsonplaceholder.typicode.com/posts"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Satu Data",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ],
+          "protocol": "https",
+          "raw": "https://jsonplaceholder.typicode.com/posts/1"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Satu Data [try error]",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "999"
+          ],
+          "protocol": "https",
+          "raw": "https://jsonplaceholder.typicode.com/posts/999"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET dengan filter",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ],
+          "protocol": "https",
+          "query": [
+            {
+              "key": "userId",
+              "value": "1"
+            },
+            {
+              "key": "id",
+              "value": "3"
+            }
+          ],
+          "raw": "https://jsonplaceholder.typicode.com/posts?userId=1&id=3"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST membuat data",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"title\": \"Belajar Firebase API\",\r\n  \"body\": \"Hari ini kita belajar Firebase API\",\r\n  \"userId\": 1\r\n}\r\n"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ],
+          "protocol": "https",
+          "raw": "https://jsonplaceholder.typicode.com/posts"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\"id\": 1, \"title\": \"Judul baru\", \"body\": \"judul baru banget\", \"userId\": 1}"
+        },
+        "header": [],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ],
+          "protocol": "https",
+          "raw": "https://jsonplaceholder.typicode.com/posts/1"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": ""
+        },
+        "header": [],
+        "method": "DELETE",
+        "url": {
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ],
+          "protocol": "https",
+          "raw": "https://jsonplaceholder.typicode.com/posts/1"
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "google_api_key_0lk7",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0ext",
+      "secret": true
+    }
+  ]
+}
