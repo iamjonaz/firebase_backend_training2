@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.example.firebase_backend_training"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
