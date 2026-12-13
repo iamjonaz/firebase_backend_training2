@@ -33,9 +33,12 @@ class AppNotification {
   }
 
   /// Format Map yang dipakai NotificationDetailScreen (sama seperti dari FCM).
+  /// [Latihan A] image_url ikut disertakan supaya halaman detail bisa
+  /// menampilkan gambar notifikasi.
   Map<String, dynamic> toDetailMap() => {
         'title': title,
         'body': body,
+        'image_url': imageUrl,
         ...data,
         'notification_id': id.toString(),
       };

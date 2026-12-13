@@ -42,17 +42,34 @@ class _NotificationDetailScreenState extends State<NotificationDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final data = widget.data;
-    // Pisahkan title, body & notification_id dari data tambahan
+    // Pisahkan title, body, notification_id & image_url dari data tambahan
     final extraData = Map<String, dynamic>.from(data)
       ..remove('title')
       ..remove('body')
-      ..remove('notification_id');
+      ..remove('notification_id')
+      ..remove('image_url');
+    // [Latihan A] Gambar notifikasi (kalau ada). Dikirim dari Kotak Masuk
+    // lewat toDetailMap(); notifikasi push dari FCM tidak punya image_url
+    // kecuali pengirimnya mengisi data payload.
+    final imageUrl = data['image_url']?.toString();
+    final hasImage = imageUrl != null && imageUrl.isNotEmpty;
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Notifikasi')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Icon(Icons.notifications_active, size: 80, color: Colors.orange),
+          if (hasImage)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(
+                imageUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            )
+          else
+            const Icon(Icons.notifications_active,
+                size: 80, color: Colors.orange),
           const SizedBox(height: 16),
           Text(
             data['title']?.toString() ?? '-',

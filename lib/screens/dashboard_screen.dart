@@ -61,7 +61,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  void _retry() => setState(() => _profileFuture = _syncWithBackend());
+  void _retry() {
+    setState(() {
+      _profileFuture = _syncWithBackend();
+    });
+  }
 
   Future<void> _logout() async {
     // Hapus token dari backend agar HP ini tidak menerima notifikasi user ini lagi
@@ -80,7 +84,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       MaterialPageRoute(builder: (_) => ProfileScreen(profile: profile)),
     );
     if (updated != null) {
-      setState(() => _profileFuture = Future.value(updated));
+      setState(() {
+        _profileFuture = Future.value(updated);
+      });
     }
   }
 

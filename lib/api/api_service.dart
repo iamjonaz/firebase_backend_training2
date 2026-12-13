@@ -29,7 +29,7 @@ class ApiService {
   // ================================================================
 
   /// Header untuk setiap request.
-  /// Firebase ID token dikirim sebagai Bearer <token> → backend tahu siapa kita.
+  /// Firebase ID token dikirim sebagai `Bearer <redacted>` → backend tahu siapa kita.
   static Future<Map<String, String>> _headers() async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
@@ -162,5 +162,19 @@ class ApiService {
   /// PATCH /api/me/notifications/read-all
   static Future<void> markAllAsRead() async {
     await _send('PATCH', '/me/notifications/read-all');
+  }
+
+  /// [Latihan B] DELETE /api/me/notifications/{id} — hapus dari kotak masuk.
+  /// Hanya baris penerima milik user ini yang dihapus di server;
+  /// notifikasi untuk user lain tetap ada.
+  static Future<void> deleteNotification(int notificationId) async {
+    await _send('DELETE', '/me/notifications/$notificationId');
+  }
+
+  /// [Latihan C] GET /api/prodi-list — daftar prodi untuk dropdown.
+  static Future<List<String>> getProdiList() async {
+    final json = await _send('GET', '/prodi-list');
+    final list = (json['data'] as List).map((item) => item.toString()).toList();
+    return list;
   }
 }

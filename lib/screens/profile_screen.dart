@@ -22,8 +22,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _saving = false;
   String? _error;
 
+  /// [Latihan C] Daftar prodi dari API (GET /api/prodi-list).
+  /// null = masih dimuat; kalau gagal dimuat, _prodiFailed = true dan
+  /// kolom prodi kembali jadi kolom ketik biasa (fallback).
+  List<String>? _prodiOptions;
+  bool _prodiFailed = false;
+  String? _selectedProdi;
+
   /// Error per field dari server (422 / 409), contoh {"nim": "NIM sudah terdaftar"}
   Map<String, String> _serverErrors = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedProdi = widget.profile.prodi;
+    _loadProdi();
+  }
+
+  /// [Latihan C] Ambil daftar prodi dari backend.
+  Future<void> _loadProdi() async {
+    try {
+      final list = await ApiService.getProdiList();
+      if (!mounted) return;
+      setState(() {
+        _prodiOptions = list;
+        // Kalau prodi lama user tidak ada di daftar, tetap tampilkan
+        // supaya nilainya tidak hilang dari dropdown.
+        if (_selectedProdi != null && !_prodiOptions!.contains(_selectedProdi)) {
+          _prodiOptions = [..._prodiOptions!, _selectedProdi!];
+        }
+      });
+    } on ApiException catch (e) {
+      debugPrint('[API] Gagal memuat daftar prodi: $e');
+      if (!mounted) return;
+      setState(() => _prodiFailed = true);
+    }
+  }
 
   Future<void> _save() async {
     // 1. Validasi di sisi aplikasi dulu (hemat request)
@@ -38,7 +72,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final updated = await ApiService.updateProfile(
         name: _name.text.trim(),
         nim: _nim.text.trim(),
-        prodi: _prodi.text.trim(),
+        // [Latihan C] prodi dari dropdown; kalau dropdown gagal dimuat,
+        // pakai isi kolom ketik fallback.
+        prodi: _prodiFailed
+            ? _prodi.text.trim()
+            : (_selectedProdi ?? ''),
         angkatan: int.tryParse(_angkatan.text.trim()),
         phone: _phone.text.trim().isEmpty ? null : _phone.text.trim(),
       );
@@ -68,6 +106,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   String? _required(String? value) =>
       (value == null || value.trim().isEmpty) ? 'Wajib diisi' : null;
+
+  /// [Latihan C] Kolom prodi: dropdown dari API, atau kolom ketik kalau
+  /// daftar prodi gagal dimuat (misalnya backend mati).
+  Widget _prodiField() {
+    if (_prodiFailed) {
+      return TextFormField(
+        controller: _prodi,
+        decoration: InputDecoration(
+          labelText: 'Program Studi',
+          border: const OutlineInputBorder(),
+          errorText: _serverErrors['prodi'],
+        ),
+        validator: _required,
+      );
+    }
+    final options = _prodiOptions;
+    return DropdownButtonFormField<String>(
+      key: ValueKey(options == null ? 'prodi-loading' : _selectedProdi),
+      // Selama daftar belum dimuat, initialValue harus null (kalau diisi nilai
+      // yang belum ada di items, Flutter error).
+      initialValue: options == null ? null : _selectedProdi,
+      decoration: InputDecoration(
+        labelText: 'Program Studi',
+        border: const OutlineInputBorder(),
+        errorText: _serverErrors['prodi'],
+      ),
+      hint: Text(
+        options == null ? 'Memuat daftar prodi...' : 'Pilih program studi',
+      ),
+      items: (options ?? [])
+          .map((p) => DropdownMenuItem(value: p, child: Text(p)))
+          .toList(),
+      onChanged: (value) => setState(() => _selectedProdi = value),
+      validator: _required,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -106,15 +180,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               validator: _required,
             ),
             const SizedBox(height: 12),
-            TextFormField(
-              controller: _prodi,
-              decoration: InputDecoration(
-                labelText: 'Program Studi',
-                border: const OutlineInputBorder(),
-                errorText: _serverErrors['prodi'],
-              ),
-              validator: _required,
-            ),
+            _prodiField(),
             const SizedBox(height: 12),
             TextFormField(
               controller: _angkatan,

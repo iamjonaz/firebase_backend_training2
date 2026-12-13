@@ -22,7 +22,9 @@ class _InboxScreenState extends State<InboxScreen> {
 
   Future<void> _reload() async {
     final future = ApiService.getNotifications(unreadOnly: _unreadOnly);
-    setState(() => _future = future);
+    setState(() {
+      _future = future;
+    });
     await future;
   }
 
@@ -37,6 +39,25 @@ class _InboxScreenState extends State<InboxScreen> {
     }
   }
 
+  /// [Latihan B] Hapus notifikasi dari kotak masuk (DELETE /api/me/notifications/{id}).
+  /// Kalau hapus gagal, daftar dimuat ulang supaya item yang tadi ke-swipe
+  /// muncul lagi — jadi tidak ada notifikasi yang hilang diam-diam.
+  Future<void> _delete(AppNotification n) async {
+    try {
+      await ApiService.deleteNotification(n.id);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Notifikasi dihapus')),
+      );
+      _reload();
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
+      _reload();
+    }
+  }
+
   Future<void> _open(AppNotification n) async {
     // Halaman detail yang sama dengan saat notifikasi push di-klik.
     // Di dalamnya otomatis memanggil PATCH .../read
@@ -48,6 +69,33 @@ class _InboxScreenState extends State<InboxScreen> {
     );
     _reload(); // perbarui status "dibaca"
   }
+
+  /// [Latihan A] Kalau notifikasi punya gambar, tampilkan sebagai thumbnail.
+  /// Kalau gambar gagal dimuat (URL salah / server gambar mati), tampilkan
+  /// ikon biasa seperti sebelumnya.
+  Widget _leading(AppNotification n) {
+    if (n.imageUrl != null && n.imageUrl!.isNotEmpty) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: Image.network(
+          n.imageUrl!,
+          width: 56,
+          height: 56,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => _fallbackAvatar(n),
+        ),
+      );
+    }
+    return _fallbackAvatar(n);
+  }
+
+  Widget _fallbackAvatar(AppNotification n) => CircleAvatar(
+        backgroundColor: n.isRead ? Colors.grey.shade300 : Colors.blue,
+        child: Icon(
+          n.isRead ? Icons.drafts : Icons.mark_email_unread,
+          color: n.isRead ? Colors.grey : Colors.white,
+        ),
+      );
 
   String _formatTime(DateTime t) {
     final diff = DateTime.now().difference(t);
@@ -116,36 +164,40 @@ class _InboxScreenState extends State<InboxScreen> {
                           separatorBuilder: (_, _) => const Divider(height: 1),
                           itemBuilder: (context, i) {
                             final n = items[i];
-                            return ListTile(
-                              leading: CircleAvatar(
-                                backgroundColor: n.isRead
-                                    ? Colors.grey.shade300
-                                    : Colors.blue,
-                                child: Icon(
-                                  n.isRead
-                                      ? Icons.drafts
-                                      : Icons.mark_email_unread,
-                                  color: n.isRead ? Colors.grey : Colors.white,
+                            // [Latihan B] Geser ke kiri untuk menghapus.
+                            return Dismissible(
+                              key: ValueKey(n.id),
+                              direction: DismissDirection.endToStart,
+                              background: Container(
+                                color: Colors.red,
+                                alignment: Alignment.centerRight,
+                                padding:
+                                    const EdgeInsets.only(right: 16),
+                                child: const Icon(Icons.delete,
+                                    color: Colors.white),
+                              ),
+                              onDismissed: (_) => _delete(n),
+                              child: ListTile(
+                                leading: _leading(n),
+                                title: Text(
+                                  n.title,
+                                  style: TextStyle(
+                                    fontWeight: n.isRead
+                                        ? FontWeight.normal
+                                        : FontWeight.bold,
+                                  ),
                                 ),
-                              ),
-                              title: Text(
-                                n.title,
-                                style: TextStyle(
-                                  fontWeight: n.isRead
-                                      ? FontWeight.normal
-                                      : FontWeight.bold,
+                                subtitle: Text(
+                                  n.body,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
+                                trailing: Text(
+                                  _formatTime(n.createdAt),
+                                  style: const TextStyle(fontSize: 12),
+                                ),
+                                onTap: () => _open(n),
                               ),
-                              subtitle: Text(
-                                n.body,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              trailing: Text(
-                                _formatTime(n.createdAt),
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                              onTap: () => _open(n),
                             );
                           },
                         ),
