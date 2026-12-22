@@ -6,6 +6,7 @@ import 'package:firebase_backend_training/models/user_profile.dart';
 import 'package:firebase_backend_training/notification_service.dart';
 import 'package:firebase_backend_training/screens/inbox_screen.dart';
 import 'package:firebase_backend_training/screens/profile_screen.dart';
+import 'package:firebase_backend_training/screens/chat_list_screen.dart';
 
 /// Dashboard setelah login (pengganti UserInfoScreen di materi 7).
 ///
@@ -23,6 +24,7 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   late Future<UserProfile> _profileFuture;
   int _unread = 0;
+  int _chatUnread = 0; // [Materi 10]
   StreamSubscription? _messageSub;
 
   @override
@@ -49,6 +51,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
       debugPrint('[API] Gagal mendaftarkan device: $e');
     }
     _loadUnread();
+    // [Materi 10] badge chat
+    try {
+      final chats = await ApiService.getChats();
+      if (mounted) setState(() => _chatUnread = chats.totalUnread);
+    } on ApiException catch (e) {
+      debugPrint('[API] Gagal memuat jumlah chat belum dibaca: $e');
+    }
     return profile;
   }
 
@@ -98,12 +107,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _loadUnread();
   }
 
+    /// [Materi 10]
+  Future<void> _openChats() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ChatListScreen()),
+    );
+    _loadUnread();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Dashboard'),
         actions: [
+          IconButton(
+            tooltip: 'Chat',
+            onPressed: _openChats,
+            icon: Badge(
+              isLabelVisible: _chatUnread > 0,
+              label: Text('$_chatUnread'),
+              child: const Icon(Icons.chat),
+            ),
+          ),
           IconButton(
             tooltip: 'Kotak Masuk',
             onPressed: _openInbox,
@@ -113,6 +140,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: const Icon(Icons.notifications),
             ),
           ),
+          Card(
+          elevation: 2,
+          child: ListTile(
+            leading: const Icon(Icons.chat, color: Color(0xFF075E54)),
+            title: const Text('Chat'),
+            subtitle: Text(_chatUnread > 0 ? '$_chatUnread pesan belum dibaca' : 'Kirim pesan ke teman & dosen'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _openChats,
+          ),
+        ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: _logout,
