@@ -64,6 +64,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
           chatId: c.id,
           title: c.title,
           avatarSeed: c.peer?.id ?? c.id,
+          peerPhone: c.peer?.phone,
+          peerLastSeen: c.peer?.lastSeenAt,
         ),
       ),
     );

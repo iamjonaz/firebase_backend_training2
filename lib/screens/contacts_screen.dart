@@ -51,6 +51,8 @@ class _ContactsScreenState extends State<ContactsScreen> {
             chatId: chat.id,
             title: chat.title,
             avatarSeed: user.id,
+            peerPhone: user.phone,
+            peerLastSeen: user.lastSeenAt,
           ),
         ),
       );

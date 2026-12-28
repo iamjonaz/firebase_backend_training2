@@ -17,6 +17,7 @@ class ChatRoomScreen extends StatefulWidget {
   final String title;
   final int avatarSeed;
   final String? peerPhone;
+  final DateTime? peerLastSeen;
 
   const ChatRoomScreen({
     super.key,
@@ -24,6 +25,7 @@ class ChatRoomScreen extends StatefulWidget {
     required this.title,
     this.avatarSeed = 0,
     this.peerPhone,
+    this.peerLastSeen,
   });
 
   static int? activeChatId;
@@ -267,7 +269,19 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> with WidgetsBindingObse
           children: [
             ChatAvatar(name: widget.title, seed: widget.avatarSeed, radius: 18),
             const SizedBox(width: 10),
-            Expanded(child: Text(widget.title, overflow: TextOverflow.ellipsis)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(widget.title, overflow: TextOverflow.ellipsis),
+                  if (formatStatusOnline(widget.peerLastSeen).isNotEmpty)
+                    Text(
+                      formatStatusOnline(widget.peerLastSeen),
+                      style: const TextStyle(fontSize: 12, color: Colors.white70),
+                    ),
+                ],
+              ),
+            ),Expanded(child: Text(widget.title, overflow: TextOverflow.ellipsis)),
           ],
         ),
         actions: [

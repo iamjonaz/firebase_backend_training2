@@ -18,6 +18,7 @@ class ChatUser {
   final String role;
   final String? photoUrl;
   final String? phone;
+  final DateTime? lastSeenAt;
 
   const ChatUser({
     required this.id,
@@ -28,6 +29,7 @@ class ChatUser {
     this.role = 'mahasiswa',
     this.photoUrl,
     this.phone,
+    this.lastSeenAt,
   });
 
   factory ChatUser.fromJson(Map<String, dynamic> json) => ChatUser(
@@ -39,6 +41,9 @@ class ChatUser {
         role: json['role'] as String? ?? 'mahasiswa',
         photoUrl: json['photo_url'] as String?,
         phone: json['phone'] as String?,
+        lastSeenAt: json['last_seen_at'] == null
+            ? null
+            : DateTime.tryParse(json['last_seen_at'] as String),
       );
 
   String get displayName => name ?? email;

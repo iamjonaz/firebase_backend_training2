@@ -142,6 +142,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             chatId: c.id,
             title: c.title,
             avatarSeed: c.peer?.id ?? c.id,
+            peerPhone: c.peer?.phone,
+            peerLastSeen: c.peer?.lastSeenAt,
           ),
         ),
       );

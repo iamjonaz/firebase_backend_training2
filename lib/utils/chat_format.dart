@@ -32,3 +32,18 @@ String formatLabelTanggal(DateTime t, {DateTime? now}) {
 
 /// Apakah dua waktu berada di hari yang sama?
 bool hariSama(DateTime a, DateTime b) => _hariSama(a, b);
+
+/// "Online" kalau aktif < 60 detik, selain itu "terakhir dilihat ...".
+String formatStatusOnline(DateTime? lastSeen, {DateTime? now}) {
+  if (lastSeen == null) return '';
+  now ??= DateTime.now();
+  final selisih = now.difference(lastSeen);
+  if (selisih.inSeconds < 60) return 'Online';
+  if (_hariSama(lastSeen, now)) {
+    return 'terakhir dilihat hari ini ${formatJam(lastSeen)}';
+  }
+  if (_hariSama(lastSeen, now.subtract(const Duration(days: 1)))) {
+    return 'terakhir dilihat kemarin ${formatJam(lastSeen)}';
+  }
+  return 'terakhir dilihat ${formatLabelTanggal(lastSeen, now: now)}';
+}
