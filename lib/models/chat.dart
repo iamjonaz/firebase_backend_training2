@@ -17,6 +17,7 @@ class ChatUser {
   final String? prodi;
   final String role;
   final String? photoUrl;
+  final String? phone;
 
   const ChatUser({
     required this.id,
@@ -26,6 +27,7 @@ class ChatUser {
     this.prodi,
     this.role = 'mahasiswa',
     this.photoUrl,
+    this.phone,
   });
 
   factory ChatUser.fromJson(Map<String, dynamic> json) => ChatUser(
@@ -36,6 +38,7 @@ class ChatUser {
         prodi: json['prodi'] as String?,
         role: json['role'] as String? ?? 'mahasiswa',
         photoUrl: json['photo_url'] as String?,
+        phone: json['phone'] as String?,
       );
 
   String get displayName => name ?? email;

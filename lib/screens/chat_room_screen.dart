@@ -9,18 +9,21 @@ import 'package:firebase_backend_training/notification_service.dart';
 import 'package:firebase_backend_training/utils/chat_format.dart';
 import 'package:firebase_backend_training/widgets/chat_widgets.dart';
 import 'package:firebase_backend_training/widgets/chat_background.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// [Materi 10] Ruang chat (seperti layar percakapan WhatsApp).
 class ChatRoomScreen extends StatefulWidget {
   final int chatId;
   final String title;
   final int avatarSeed;
+  final String? peerPhone;
 
   const ChatRoomScreen({
     super.key,
     required this.chatId,
     required this.title,
     this.avatarSeed = 0,
+    this.peerPhone,
   });
 
   static int? activeChatId;
@@ -267,6 +270,23 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> with WidgetsBindingObse
             Expanded(child: Text(widget.title, overflow: TextOverflow.ellipsis)),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Telepon',
+            icon: const Icon(Icons.call),
+            onPressed: () async {
+              final phone = widget.peerPhone;
+              if (phone == null || phone.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                      content: Text('Nomor HP kontak belum tersedia')),
+                );
+                return;
+              }
+              await launchUrl(Uri(scheme: 'tel', path: phone));
+            },
+          ),
+        ],
       ),
       body: ChatBackground(
         child: Column(
