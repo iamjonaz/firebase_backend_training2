@@ -8,6 +8,7 @@ import 'package:firebase_backend_training/models/chat.dart';
 import 'package:firebase_backend_training/notification_service.dart';
 import 'package:firebase_backend_training/utils/chat_format.dart';
 import 'package:firebase_backend_training/widgets/chat_widgets.dart';
+import 'package:firebase_backend_training/widgets/chat_background.dart';
 
 /// [Materi 10] Ruang chat (seperti layar percakapan WhatsApp).
 class ChatRoomScreen extends StatefulWidget {
@@ -267,11 +268,13 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> with WidgetsBindingObse
           ],
         ),
       ),
-      body: Column(
-        children: [
-          Expanded(child: _buildMessages()),
-          _buildInput(),
-        ],
+      body: ChatBackground(
+        child: Column(
+          children: [
+            Expanded(child: _buildMessages()),
+            _buildInput(),
+          ],
+        ),
       ),
     );
   }
