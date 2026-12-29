@@ -13,6 +13,9 @@ import 'package:firebase_backend_training/screens/inbox_screen.dart';
 import 'package:firebase_backend_training/screens/profile_screen.dart';
 import 'package:firebase_backend_training/utils/chat_format.dart';
 import 'package:firebase_backend_training/widgets/dashboard_widgets.dart';
+import 'package:firebase_backend_training/models/run.dart';
+import 'package:firebase_backend_training/screens/run_history_screen.dart';
+import 'package:firebase_backend_training/screens/run_screen.dart';
 
 /// Dashboard setelah login (desain baru ala WhatsApp).
 class DashboardScreen extends StatefulWidget {
@@ -30,6 +33,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   int _chatCount = 0;
   int _notifTotal = 0;
   List<RecentActivity> _activities = [];
+  RunTotals _runTotals = const RunTotals();
   StreamSubscription? _messageSub;
   Timer? _timer;
 
@@ -67,6 +71,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     try {
       final page = await ApiService.getNotifications();
       final chats = await ApiService.getChats();
+      final runs = await ApiService.getRuns(limit: 1);
       if (!mounted) return;
       setState(() {
         _unread = page.unreadCount;
@@ -74,6 +79,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         _chatUnread = chats.totalUnread;
         _chatCount = chats.items.length;
         _activities = RecentActivity.merge(chats.items, page.items);
+        _runTotals = runs.totals;
       });
     } on ApiException catch (e) {
       debugPrint('[API] Gagal memuat ringkasan dashboard: $e');
@@ -128,6 +134,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const ContactsScreen()),
+    );
+    _loadSummary();
+  }
+
+  Future<void> _openRun() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const RunScreen()),
+    );
+    _loadSummary();
+  }
+
+  Future<void> _openRunHistory() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const RunHistoryScreen()),
     );
     _loadSummary();
   }
@@ -334,6 +356,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ? '$_chatUnread pesan belum dibaca'
                 : 'Kirim pesan ke teman & dosen'),
             trailing: const Icon(Icons.chevron_right),
+          ),
+        ),
+        const SizedBox(height: 12),
+        DashboardCard(
+          onTap: _openRun,
+          child: ListTile(
+            leading: const IconBubble(
+              icon: Icons.directions_run,
+              color: Color(0xFFE8450F),
+            ),
+            title: const Text('Lari',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            subtitle: Text(
+              _runTotals.totalRuns > 0
+                  ? 'Total ${formatJarak(_runTotals.totalDistanceM)} km • '
+                      '${_runTotals.totalRuns} kali lari'
+                  : 'Lacak lari pakai GPS',
+            ),
+            trailing: IconButton(
+              tooltip: 'Riwayat lari',
+              icon: const Icon(Icons.history),
+              onPressed: _openRunHistory,
+            ),
           ),
         ),
         const SectionTitle('Statistik'),
